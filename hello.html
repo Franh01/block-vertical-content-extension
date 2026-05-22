@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Block Vertical Content</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #0f0f0f;
+        color: #e8e8e8;
+        width: 260px;
+        padding: 20px;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .header-icon {
+        font-size: 22px;
+      }
+
+      .header-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #fff;
+      }
+
+      .header-subtitle {
+        font-size: 11px;
+        color: #666;
+        margin-top: 1px;
+      }
+
+      .status-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #1a1a1a;
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin-bottom: 14px;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      .dot.active {
+        background: #22c55e;
+        box-shadow: 0 0 6px #22c55e88;
+      }
+
+      .dot.disabled {
+        background: #f59e0b;
+        box-shadow: 0 0 6px #f59e0b88;
+      }
+
+      #status-text {
+        font-size: 13px;
+        color: #ccc;
+      }
+
+      #countdown {
+        margin-left: auto;
+        font-size: 13px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: #f59e0b;
+        display: none;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: opacity 0.15s;
+      }
+
+      .btn:hover {
+        opacity: 0.85;
+      }
+
+      .btn:active {
+        opacity: 0.7;
+      }
+
+      .btn.disable {
+        background: #1d2432;
+        color: #60a5fa;
+        border: 1px solid #2a3a56;
+      }
+
+      .btn.reactivate {
+        background: #1a2e1a;
+        color: #22c55e;
+        border: 1px solid #1e4d1e;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <span class="header-icon">🚫</span>
+      <div>
+        <div class="header-title">Block Vertical Content</div>
+        <div class="header-subtitle">Shorts · Reels</div>
+      </div>
+    </div>
+
+    <div class="status-row">
+      <div id="status-dot" class="dot active"></div>
+      <span id="status-text">Activa</span>
+      <span id="countdown"></span>
+    </div>
+
+    <button id="toggle-btn" class="btn disable">Desactivar por 3 min</button>
+
+    <script src="scripts/popup.js"></script>
+  </body>
+</html>
